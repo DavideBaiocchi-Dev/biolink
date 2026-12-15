@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#04050A" />
+    <title>Sito catalogo per carte TCG, da 30€ | BioLink Studio</title>
+    <meta name="description"
+        content="Il catalogo online per chi vende in live: singole, bustine, display ed ETB con filtri, prezzi e un codice da citare in diretta. Da 30€ una tantum, online in dieci minuti.">
+    <link rel="canonical" href="https://biolinkstudio.it/pages/tcg.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sito catalogo per carte TCG, da 30€ — BioLink Studio" />
+    <meta property="og:description"
+        content="Carichi i prodotti dal telefono, i clienti li trovano e te li chiedono in diretta. Pagamento unico, nessuna percentuale sulle tue vendite." />
+    <meta property="og:url" content="https://biolinkstudio.it/pages/tcg.html" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/tcg.css">
+
+    <!-- Hero-demo: mostra il pannello + la vetrina dal vivo a tutto schermo -->
+    <style>
+        .hero-demo {
+            position: relative;
+            width: min(1180px, calc(100% - 2 * clamp(14px, 4vw, 32px)));
+            margin: calc(var(--nav-h, 76px) + 16px) auto 10px;
+            height: clamp(520px, 74svh, 780px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 22px;
+            box-shadow: 0 40px 90px -50px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .03);
+            background: #04050A;
+        }
+        .hero-demo__stage { position: relative; flex: 1; min-height: 0; }
+        .hero-demo__frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            background: #04050A;
+        }
+        .hero-demo__bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px clamp(16px, 4vw, 28px);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(4, 5, 10, .92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .hero-demo__txt { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+        .hero-demo__txt strong { font-size: 15px; }
+        .hero-demo__txt span { font-size: 12.5px; opacity: .68; }
+        .hero-demo__bar .btn { flex: none; white-space: nowrap; }
+        @media (max-width: 640px) {
+            .hero-demo {
+                margin-top: calc(var(--nav-h, 64px) + 12px);
+                height: clamp(480px, 72svh, 700px);
+                border-radius: 18px;
+            }
+            .hero-demo__txt span { display: none; }
+        }
+    </style>
+
+    <!-- Checkout SellAuth in finestra sopra la pagina: chi compra non lascia
+         mai biolinkstudio.it, e non perdiamo nessuno nel passaggio. -->
+    <script src="https://sellauth.com/assets/js/sellauth-embed-2.js" defer></script>
+
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body>
+
+    <div class="loader">
+        <div class="loader__inner">
+            <div class="loader__mark">BioLink Studio</div>
+            <div class="loader__bar"><i></i></div>
+            <div class="loader__pct">000</div>
+        </div>
+    </div>
+
+    <div class="bg-layer" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="navbar">
+        <a href="/" class="nav-logo" aria-label="BioLink Studio — home"><span>BioLink</span><em>Studio</em></a>
+        <ul class="nav-links">
+            <li><a href="/pages/generator.html">Crea il tuo</a></li>
+            <li><a href="/pages/template.html">BioLinks</a></li>
+            <li><a href="/pages/tcg.html" class="active">Live TikTok</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-right">
+            <!-- Il pannello del catalogo TCG sta sull'app, non sul BioLink
+                 storico: mandare qui a /pannello faceva finire i clienti su
+                 un accesso che per loro non funzionera' mai. -->
+            <a href="https://app.biolinkstudio.it/login" class="nav-accedi">Accedi</a>
+            <a href="/pages/contact.html" class="nav-cta">Parliamone</a>
+            <button class="burger" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i><i></i></button>
+        </div>
+    </nav>
+
+    <div class="mobile-nav">
+        <ul>
+            <li><a href="/pages/generator.html"><small>01</small>Crea il tuo</a></li>
+            <li><a href="/pages/template.html"><small>02</small>BioLinks</a></li>
+            <li><a href="/pages/tcg.html" class="active"><small>03</small>Live TikTok</a></li>
+            <li><a href="/pages/contact.html"><small>04</small>Contatti</a></li>
+        </ul>
+        <a href="https://app.biolinkstudio.it/login" class="mobile-nav__accedi">Accedi al pannello</a>
+        <div class="mobile-nav__foot">
+            <span>bi0link@proton.me</span>
+            <span>@biolink_page</span>
+        </div>
+    </div>
+
+    <!-- HERO = DEMO DAL VIVO (pannello a sinistra, vetrina a destra) -->
+    <header class="hero-demo">
+        <div class="hero-demo__stage">
+            <iframe class="hero-demo__frame" src="https://shop.biolinkstudio.it/demo-pannello"
+                title="Prova il pannello e la tua vetrina dal vivo" loading="eager"></iframe>
+        </div>
+        <div class="hero-demo__bar">
+            <div class="hero-demo__txt">
+                <strong>Provalo, non è uno screenshot.</strong>
+                <span>Cambia il pannello e guarda il tuo shop dal vivo, qui sopra.</span>
+            </div>
+            <button type="button" class="btn btn--primary sellauth-button" data-plan="starter"
+                onclick="acquista(this, 1409723)">Acquista — 30€</button>
+        </div>
+    </header>
+
+    <!-- PREZZI -->
+    <section id="prezzi" class="section">
+        <div class="wrap">
+            <div class="section-head center">
+                <span class="eyebrow" data-anim="up">Prezzi</span>
+                <h2 class="d2" data-split="words">Paghi una volta sola.</h2>
+                <p class="lead" data-anim="up" data-delay=".1">Nessun abbonamento e nessuna percentuale sulle tue
+                    vendite: quello che incassi in live resta tuo.</p>
+            </div>
+
+            <div class="plans" data-stagger=".12">
+                <article class="plan" data-anim="left">
+                    <div class="plan__head">
+                        <h3>Fai da te</h3>
+                        <span class="plan__tag">Subito online</span>
+                    </div>
+                    <p class="plan__note">Te lo configuri da solo, in dieci minuti.</p>
+
+                    <div class="plan__price"><b>30€</b><span>una tantum</span></div>
+
+                    <ul class="plan__list">
+                        <li>Catalogo su <b>shop.biolinkstudio.it/tuonome</b></li>
+                        <li>Prodotti illimitati, caricabili dal telefono</li>
+                        <li>Due grafiche a scelta</li>
+                        <li>Filtri per gioco, lingua e condizione</li>
+                        <li>Schede con set, numero, rarità e grading</li>
+                        <li>I tuoi contatti e i social sempre in testata</li>
+                        <li>Pannello per gestirlo dal telefono, incluso</li>
+                    </ul>
+
+                    <button type="button" class="btn btn--primary sellauth-button" data-plan="starter"
+                        onclick="acquista(this, 1409723)">Acquista ora</button>
+                </article>
+
+                <article class="plan plan--featured" data-anim="right">
+                    <div class="plan__head">
+                        <h3>Lo faccio io per te</h3>
+                        <span class="plan__tag">Su misura</span>
+                    </div>
+                    <p class="plan__note">Ne parliamo insieme e te lo costruisco addosso.</p>
+
+                    <div class="plan__price"><b>150€</b><span>una tantum</span></div>
+
+                    <ul class="plan__list">
+                        <li>Tutto quello che c'è nel piano da 30€</li>
+                        <li>Consulenza personale prima di iniziare</li>
+                        <li>Grafica disegnata sul tuo brand</li>
+                        <li>Logo e immagini impostati per te</li>
+                        <li>Primo caricamento dei prodotti incluso</li>
+                        <li>Collegamento al tuo dominio</li>
+                    </ul>
+
+                    <button type="button" class="btn btn--primary sellauth-button" data-plan="custom"
+                        onclick="acquista(this, 1409724)">Prenota il tuo</button>
+                </article>
+            </div>
+
+            <p class="plans-foot">Hosting, aggiornamenti e certificato di sicurezza inclusi per sempre.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__glow" aria-hidden="true"></div>
+        <div class="wrap">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="/" class="nav-logo"><span>BioLink</span><em>Studio</em></a>
+                    <p class="footer__desc">Realizziamo siti web moderni, landing page e BioLink per creator e piccole
+                        imprese. Design su misura, consegna rapida.</p>
+                    <div class="footer__socials">
+                        <a href="https://www.instagram.com/biolink_page/" target="_blank" rel="noopener"
+                            aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@biolinkstudio.it" target="_blank" rel="noopener"
+                            aria-label="TikTok">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16.5 3a5.6 5.6 0 0 0 4 3.4v3a8.6 8.6 0 0 1-4-1.2v5.9a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3a2.7 2.7 0 1 0 1.9 2.6V3h2.9z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:bi0link@proton.me" aria-label="Email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <rect x="3" y="5" width="18" height="14" rx="3" />
+                                <path d="m3.5 7 8.5 6 8.5-6" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="/pages/template.html">BioLink</a></li>
+                        <li><a href="/pages/tcg.html">Catalogo live</a></li>
+                        <li><a href="/pages/generator.html">Generatore gratuito</a></li>
+                        <li><a href="/#services">Landing page</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Studio</h4>
+                    <ul>
+                        <li><a href="https://app.biolinkstudio.it/login">Accedi al pannello</a></li>
+                        <li><a href="/pages/contact.html">Contatti</a></li>
+                        <li><a href="/#faq">FAQ</a></li>
+                        <li><a href="https://www.iubenda.com/privacy-policy/23692327" target="_blank"
+                                rel="noopener">Privacy Policy</a></li>
+                        <li><a href="https://www.iubenda.com/privacy-policy/23692327/cookie-policy" target="_blank"
+                                rel="noopener">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__wordmark" aria-hidden="true">BIOLINK</div>
+
+            <div class="footer__bottom">
+                <span>© 2026 BioLink Studio — Tutti i diritti riservati</span>
+                <div class="footer__legal">
+                    <a href="https://www.iubenda.com/privacy-policy/23692327" target="_blank" rel="noopener">Privacy</a>
+                    <a href="https://www.iubenda.com/privacy-policy/23692327/cookie-policy" target="_blank"
+                        rel="noopener">Cookie</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" aria-label="Torna su">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 19V5m-7 7 7-7 7 7" />
+        </svg>
+    </button>
+
+    <script src="../js/app.js" defer></script>
+    <script>
+        // Apre il pagamento SellAuth sopra la pagina.
+        // Lo script dell'embed è di terze parti e caricato in differita: se non
+        // è ancora pronto mandiamo al negozio invece di lasciare un tasto morto.
+        var SELLAUTH_SHOP = 229456;
+        var SELLAUTH_PRODUCT = 822021;
+
+        function acquista(bottone, variantId) {
+            if (window.sellAuthEmbed && typeof window.sellAuthEmbed.checkout === 'function') {
+                window.sellAuthEmbed.checkout(bottone, {
+                    cart: [{ productId: SELLAUTH_PRODUCT, variantId: variantId, quantity: 1 }],
+                    shopId: SELLAUTH_SHOP,
+                    modal: true
+                });
+                return;
+            }
+            window.location.href = 'https://biolinkstudio.mysellauth.com/checkout-link'
+                + '?cart[0][productId]=' + SELLAUTH_PRODUCT
+                + '&cart[0][variantId]=' + variantId
+                + '&cart[0][quantity]=1';
+        }
+    </script>
+</body>
+
+</html>

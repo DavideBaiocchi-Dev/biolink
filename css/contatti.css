@@ -1,0 +1,213 @@
+/* ==========================================================================
+   BIOLINK STUDIO — PAGINA CONTATTI
+   ========================================================================== */
+
+.contact-hero {
+    position: relative;
+    padding-top: calc(var(--nav-h) + clamp(60px, 13vh, 150px));
+    padding-bottom: clamp(36px, 6vw, 70px);
+    overflow: hidden;
+}
+
+.contact-hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 860px;
+}
+
+.contact-hero h1 {
+    font-size: clamp(3rem, 11vw, 7.6rem);
+    line-height: .92;
+}
+
+.contact-hero__orb {
+    top: -35%;
+    left: -8%;
+    width: 560px;
+    height: 560px;
+    background: radial-gradient(circle, rgba(0, 217, 255, .34), transparent 65%);
+}
+
+/* --------------------------------------------------------- LISTA CONTATTI */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+}
+
+.contact-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 28px);
+    padding: clamp(22px, 3.4vw, 38px) clamp(4px, 1.6vw, 22px);
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* riempimento che sale al passaggio del mouse */
+.contact-row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grad-soft);
+    transform: translateY(101%);
+    transition: transform .6s var(--ease);
+}
+
+.contact-row:hover::before,
+.contact-row:focus-visible::before {
+    transform: translateY(0);
+}
+
+.contact-row__icon {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 6vw, 62px);
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .04);
+    transition: transform .55s var(--ease), border-color .4s, background .4s;
+}
+
+.contact-row:hover .contact-row__icon {
+    transform: rotate(-8deg) scale(1.06);
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, .09);
+}
+
+.contact-row__icon svg {
+    width: 45%;
+    height: 45%;
+}
+
+.contact-row__text h3 {
+    font-size: clamp(1.35rem, 3.4vw, 2.3rem);
+    letter-spacing: -.04em;
+    line-height: 1.05;
+}
+
+.contact-row__text p {
+    color: var(--txt-dim);
+    font-size: clamp(.86rem, 1.4vw, 1rem);
+    margin-top: 4px;
+    transition: color .35s;
+}
+
+.contact-row:hover .contact-row__text p {
+    color: var(--txt-soft);
+}
+
+.contact-row__go {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--txt-soft);
+    transition: color .35s, transform .5s var(--ease);
+}
+
+.contact-row:hover .contact-row__go {
+    color: #fff;
+    transform: translateX(6px);
+}
+
+.contact-row__go svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ------------------------------------------------------------------- INFO */
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(14px, 2vw, 22px);
+    margin-top: clamp(50px, 7vw, 90px);
+}
+
+.info-card {
+    padding: clamp(22px, 2.6vw, 32px);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .028);
+    transition: transform .5s var(--ease), border-color .4s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--line-strong);
+}
+
+.info-card b {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    color: var(--txt-soft);
+    font-size: .93rem;
+}
+
+.info-card__dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .74rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--c-b);
+    margin-bottom: 14px;
+}
+
+.info-card__dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+    animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------- CTA FINALE */
+.contact-cta {
+    text-align: center;
+    padding-block: clamp(70px, 11vw, 150px);
+}
+
+.contact-cta h2 {
+    font-size: clamp(1.9rem, 5.4vw, 3.6rem);
+    margin-bottom: 18px;
+}
+
+.contact-cta p {
+    color: var(--txt-soft);
+    max-width: 46ch;
+    margin: 0 auto 32px;
+}
+
+@media (max-width: 620px) {
+    .contact-row__go span {
+        display: none;
+    }
+
+    .contact-row {
+        gap: 14px;
+    }
+}

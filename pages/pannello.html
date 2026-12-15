@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0A0B12" />
+    <title>Il tuo pannello | BioLink Studio</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/demo.css">
+    <link rel="stylesheet" href="../css/demo-admin.css">
+
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+</head>
+
+<body>
+
+    <!-- CARICAMENTO -->
+    <div class="schermo" data-schermo="caricamento">
+        <p class="schermo__testo">Un attimo…</p>
+    </div>
+
+    <!-- NON CONFIGURATO -->
+    <div class="schermo" data-schermo="spento" hidden>
+        <div class="schermo__box">
+            <h1>Pannello non raggiungibile</h1>
+            <p>Non riesco a collegarmi al database. Di solito è una di due cose: la configurazione in
+                <code>js/sb.js</code> non è ancora a posto, oppure la connessione è caduta.</p>
+            <p class="schermo__nota">Se hai appena creato il progetto, controlla di aver eseguito
+                <code>supabase/schema.sql</code>. La procedura completa è in
+                <code>supabase/COME-SI-ACCENDE.md</code>.</p>
+        </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="schermo" data-schermo="login" hidden>
+        <form class="schermo__box" data-form-login>
+            <h1>Entra nel tuo pannello</h1>
+            <p>Usa l'email con cui hai acquistato e la tua password. Il pannello è riservato a chi ha già un
+                catalogo attivo: si crea da solo al momento dell'acquisto.</p>
+            <label class="campo">
+                <span class="campo__et">Email</span>
+                <input type="email" id="login-email" required autocomplete="email" placeholder="tu@esempio.it">
+            </label>
+            <label class="campo">
+                <span class="campo__et">Password</span>
+                <input type="password" id="login-password" required autocomplete="current-password"
+                    placeholder="La tua password">
+            </label>
+            <button type="submit" class="btn btn--forte">Entra</button>
+            <p class="schermo__esito" data-esito-login role="status" aria-live="polite"></p>
+            <button type="button" class="schermo__link" data-scorda>Prima volta o password dimenticata?</button>
+
+            <div class="richiamo">
+                <p><b>Non hai ancora un catalogo?</b></p>
+                <p>Il tuo, con i tuoi prodotti e il tuo indirizzo, parte da 30€ una tantum. Online in dieci
+                    minuti.</p>
+                <a class="btn btn--soft" href="/pages/tcg.html#prezzi">Scopri come funziona</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- RICHIESTA LINK PER LA PASSWORD -->
+    <div class="schermo" data-schermo="recupero" hidden>
+        <form class="schermo__box" data-form-recupero>
+            <h1>Imposta la tua password</h1>
+            <p>Scrivi l'email con cui hai acquistato: ti arriva un link e da lì scegli la password. Vale anche se
+                è la prima volta che entri. Se l'indirizzo non è quello dell'acquisto, non arriva nessuna mail.</p>
+            <label class="campo">
+                <span class="campo__et">Email</span>
+                <input type="email" id="rec-email" required autocomplete="email" placeholder="tu@esempio.it">
+            </label>
+            <button type="submit" class="btn btn--forte">Mandami il link</button>
+            <p class="schermo__esito" data-esito-recupero role="status" aria-live="polite"></p>
+            <button type="button" class="schermo__link" data-torna-login>Torna all'accesso</button>
+        </form>
+    </div>
+
+    <!-- SCELTA DELLA NUOVA PASSWORD -->
+    <div class="schermo" data-schermo="nuova-password" hidden>
+        <form class="schermo__box" data-form-password>
+            <h1>Scegli la password</h1>
+            <p>Da adesso entrerai con email e password, senza aspettare nessuna mail.</p>
+            <label class="campo">
+                <span class="campo__et">Nuova password</span>
+                <input type="password" id="np-password" required autocomplete="new-password" minlength="8"
+                    placeholder="Almeno 8 caratteri">
+            </label>
+            <label class="campo">
+                <span class="campo__et">Ripetila</span>
+                <input type="password" id="np-password2" required autocomplete="new-password" minlength="8"
+                    placeholder="Scrivila di nuovo">
+            </label>
+            <button type="submit" class="btn btn--forte">Salva la password</button>
+            <p class="schermo__esito" data-esito-password role="status" aria-live="polite"></p>
+        </form>
+    </div>
+
+    <!-- PANNELLO -->
+    <div data-schermo="pannello" hidden>
+        <header class="admin-capo">
+            <div class="cont admin-capo__in">
+                <div class="admin-capo__chi">
+                    <span class="admin-capo__logo" aria-hidden="true" data-sigla>—</span>
+                    <div>
+                        <h1>Pannello</h1>
+                        <p data-indirizzo>…</p>
+                    </div>
+                </div>
+                <div class="admin-capo__azioni">
+                    <button type="button" class="admin-capo__esci" data-apri-negozio>Impostazioni</button>
+                    <a class="admin-capo__vetrina" data-link-vetrina href="#" target="_blank" rel="noopener">
+                        <span>Vedi la vetrina</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round">
+                            <path d="M5 12h14m-7-7 7 7-7 7" />
+                        </svg>
+                    </a>
+                    <button type="button" class="admin-capo__esci" data-esci>Esci</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="cont admin">
+            <section class="numeri" aria-label="Riepilogo">
+                <div class="numero">
+                    <span>Online adesso</span>
+                    <b data-n-online>0</b>
+                </div>
+                <div class="numero">
+                    <span>Venduti</span>
+                    <b data-n-venduti>0</b>
+                </div>
+                <div class="numero numero--largo">
+                    <span>Valore a catalogo</span>
+                    <b data-n-valore>0 €</b>
+                </div>
+            </section>
+
+            <div class="admin-barra">
+                <div class="cerca">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.6-3.6" stroke-linecap="round" />
+                    </svg>
+                    <input type="search" data-cerca-admin placeholder="Cerca nel catalogo…"
+                        aria-label="Cerca nel catalogo">
+                </div>
+                <button type="button" class="btn-nuovo" data-apri-nuovo>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    <span>Aggiungi</span>
+                </button>
+            </div>
+
+            <div class="cat-riga cat-riga--admin" data-tipi-admin>
+                <button type="button" class="cat is-on" data-val="tutti" aria-pressed="true">Tutto</button>
+                <button type="button" class="cat" data-val="singola" aria-pressed="false">Singole</button>
+                <button type="button" class="cat" data-val="bustina" aria-pressed="false">Bustine</button>
+                <button type="button" class="cat" data-val="display" aria-pressed="false">Display</button>
+                <button type="button" class="cat" data-val="box" aria-pressed="false">Box &amp; ETB</button>
+            </div>
+
+
+            <div class="cat-riga cat-riga--admin" data-disp-admin>
+                <button type="button" class="cat is-on" data-val="tutti" aria-pressed="true">Tutti</button>
+                <button type="button" class="cat" data-val="disponibile"
+                    aria-pressed="false">Disponibili</button>
+                <button type="button" class="cat" data-val="terminato" aria-pressed="false">Terminati</button>
+            </div>
+
+            <p class="admin-nota">Tocca lo stato per metterlo online o segnarlo venduto, e scrivi sopra il prezzo per
+                cambiarlo. Va sulla tua vetrina subito, anche mentre sei in diretta.</p>
+
+            <ul class="elenco" data-elenco></ul>
+
+            <div class="vuoto" data-vuoto-admin hidden>
+                <h2>Catalogo vuoto</h2>
+                <p>Aggiungi il primo prodotto: bastano una foto, un nome e un prezzo.</p>
+            </div>
+        </main>
+
+        <footer class="pie">
+            <div class="cont">
+                <a class="pie__firma" href="/pages/tcg.html">Catalogo di <b>BioLink Studio</b></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- IMPOSTAZIONI NEGOZIO -->
+    <div class="pannello" data-negozio hidden role="dialog" aria-modal="true" aria-label="Impostazioni del negozio">
+        <div class="pannello__velo" data-chiudi-negozio></div>
+        <div class="pannello__box">
+            <div class="pannello__capo">
+                <h2>Il tuo negozio</h2>
+                <button type="button" class="pannello__x" data-chiudi-negozio aria-label="Chiudi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form class="pannello__corpo modulo" data-form-negozio>
+                <label class="campo">
+                    <span class="campo__et">Nome del negozio</span>
+                    <input type="text" id="ng-nome" required maxlength="60" placeholder="Es. Vault 151">
+                    <span class="campo__aiuto">È il titolo grande in cima alla tua vetrina.</span>
+                </label>
+
+                <label class="campo">
+                    <span class="campo__et">Indirizzo</span>
+                    <input type="text" id="ng-slug" required placeholder="vault151" autocapitalize="off"
+                        autocorrect="off" spellcheck="false">
+                    <span class="campo__aiuto">La tua vetrina sarà <b data-anteprima-slug>…</b> — solo minuscole,
+                        numeri e trattini. Se lo cambi, il vecchio link smette di funzionare.</span>
+                </label>
+
+                <label class="campo">
+                    <span class="campo__et">Sottotitolo</span>
+                    <input type="text" id="ng-handle" maxlength="80" placeholder="@iltuonome · cosa vendi">
+                </label>
+
+                <label class="campo">
+                    <span class="campo__et">Descrizione</span>
+                    <textarea id="ng-bio" rows="3" maxlength="300"
+                        placeholder="Due righe su di te e su come vendi."></textarea>
+                </label>
+
+                <label class="campo">
+                    <span class="campo__et">Quando fai live</span>
+                    <input type="text" id="ng-live" maxlength="80" placeholder="Live su TikTok ogni sera alle 21:30">
+                    <span class="campo__aiuto">Lascialo vuoto se non vuoi mostrarlo.</span>
+                </label>
+
+                <p class="schermo__esito" data-esito-negozio role="status" aria-live="polite"></p>
+
+                <div class="pannello__piede modulo__piede">
+                    <button type="button" class="btn btn--soft" data-chiudi-negozio>Annulla</button>
+                    <button type="submit" class="btn btn--forte" data-invia-negozio>Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NUOVO PRODOTTO -->
+    <div class="pannello" data-nuovo hidden role="dialog" aria-modal="true" aria-label="Aggiungi un prodotto">
+        <div class="pannello__velo" data-chiudi-nuovo></div>
+        <div class="pannello__box">
+            <div class="pannello__capo">
+                <h2 data-titolo-modulo>Nuovo prodotto</h2>
+                <button type="button" class="pannello__x" data-chiudi-nuovo aria-label="Chiudi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form class="pannello__corpo modulo" data-form>
+                <div class="campo campo--foto">
+                    <span class="campo__et">Foto</span>
+                    <span class="anteprima" data-anteprima>Nessuna foto</span>
+                    <label class="campo__file">
+                        <input type="file" id="np-foto" accept="image/*" capture="environment">
+                    </label>
+                    <span class="campo__aiuto">Scattala al momento, oppure incolla qui sotto il link di
+                        un'immagine già online.</span>
+                    <input type="url" id="np-foto-url" placeholder="https://…" inputmode="url"
+                        aria-label="Link di un'immagine">
+                    <span class="campo__aiuto campo__aiuto--nota" data-nota-foto hidden></span>
+                </div>
+
+                <label class="campo">
+                    <span class="campo__et">Nome</span>
+                    <input type="text" id="np-nome" required placeholder="Es. Charizard ex 199/165">
+                </label>
+
+                <label class="campo">
+                    <span class="campo__et">Dettaglio</span>
+                    <input type="text" id="np-sotto" placeholder="Es. Scarlatto e Violetto · 151">
+                </label>
+
+                <div class="campo-riga">
+                    <label class="campo">
+                        <span class="campo__et">Tipo</span>
+                        <select id="np-tipo">
+                            <option value="singola">Carta singola</option>
+                            <option value="bustina">Bustina</option>
+                            <option value="display">Display</option>
+                            <option value="box">Box / ETB</option>
+                        </select>
+                    </label>
+                    <label class="campo">
+                        <span class="campo__et">Prezzo €</span>
+                        <input type="number" id="np-prezzo" min="0" step="1" required inputmode="numeric"
+                            placeholder="0">
+                    </label>
+                </div>
+
+                <div class="campo-riga">
+                    <label class="campo">
+                        <span class="campo__et">Condizione</span>
+                        <select id="np-cond">
+                            <option value="NM">Near Mint</option>
+                            <option value="EX">Excellent</option>
+                            <option value="GD">Good</option>
+                            <option value="PSA 9">PSA 9</option>
+                            <option value="Sigillato">Sigillato</option>
+                        </select>
+                    </label>
+                    <label class="campo">
+                        <span class="campo__et">Lingua</span>
+                        <select id="np-lingua">
+                            <option value="IT">Italiano</option>
+                            <option value="EN">Inglese</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="campo">
+                    <span class="campo__et">Note</span>
+                    <textarea id="np-note" rows="2"
+                        placeholder="Es. Bordi puliti, holo senza graffi."></textarea>
+                </label>
+
+                <label class="spunta">
+                    <input type="checkbox" id="np-top">
+                    <span>Mettilo in evidenza come pezzo forte</span>
+                </label>
+
+                <div class="pannello__piede modulo__piede">
+                    <button type="button" class="btn btn--soft" data-chiudi-nuovo>Annulla</button>
+                    <button type="submit" class="btn btn--forte" data-invia>Metti online</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="tosto" data-tosto role="status" aria-live="polite"></div>
+
+    <script type="module" src="../js/pannello.js"></script>
+</body>
+
+</html>

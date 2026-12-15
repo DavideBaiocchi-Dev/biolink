@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0A0B12" />
+    <title>Catalogo</title>
+    <meta name="description" content="Il catalogo aggiornato del negozio: prodotti, prezzi e disponibilità.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/demo.css">
+
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+</head>
+
+<body>
+
+    <!-- Messaggio finché i dati non sono pronti (o se qualcosa va storto) -->
+    <div class="schermo" data-caricamento>
+        <p class="schermo__testo">Carico il catalogo…</p>
+    </div>
+
+    <div data-negozio hidden>
+
+    <!-- TESTATA NEGOZIO -->
+    <header class="testata">
+        <div class="testata__sfondo" aria-hidden="true"></div>
+        <div class="cont testata__in">
+            <div class="testata__capo">
+                <div class="testata__logo" aria-hidden="true" data-sigla>—</div>
+                <div>
+                    <h1 data-nome>Catalogo</h1>
+                    <p class="testata__handle" data-handle></p>
+                </div>
+            </div>
+
+            <p class="testata__bio" data-bio hidden></p>
+
+            <div class="testata__live" data-orario-box hidden>
+                <span class="punto" aria-hidden="true"></span> <span data-orario></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORIE -->
+    <nav class="categorie" aria-label="Categorie">
+        <div class="cont">
+            <div class="cat-riga" data-filtro="tipo">
+                <button type="button" class="cat is-on" data-val="tutti" aria-pressed="true">Tutto</button>
+                <button type="button" class="cat" data-val="singola" aria-pressed="false">Singole</button>
+                <button type="button" class="cat" data-val="bustina" aria-pressed="false">Bustine</button>
+                <button type="button" class="cat" data-val="display" aria-pressed="false">Display</button>
+                <button type="button" class="cat" data-val="box" aria-pressed="false">Box &amp; ETB</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BARRA: ricerca sempre visibile, filtri nel pannello -->
+    <div class="barra" data-barra>
+        <div class="cont barra__in">
+            <div class="cerca">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.6-3.6" stroke-linecap="round" />
+                </svg>
+                <input type="search" data-ricerca placeholder="Cerca un prodotto…" aria-label="Cerca nel catalogo">
+            </div>
+
+            <button type="button" class="tasto-filtri" data-apri-filtri>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round" />
+                </svg>
+                <span>Filtri</span>
+                <b class="tasto-filtri__n" data-conta-filtri hidden></b>
+            </button>
+        </div>
+    </div>
+
+    <!-- CATALOGO -->
+    <main class="cont catalogo">
+        <p class="contatore" data-contatore aria-live="polite"></p>
+
+        <div class="griglia" data-griglia></div>
+
+        <div class="vuoto" data-vuoto hidden>
+            <h2>Nessun prodotto con questi filtri</h2>
+            <p>Prova a cercare solo il nome, oppure togli qualche filtro.</p>
+        </div>
+
+        <section class="info">
+            <article>
+                <h2>Come si prende</h2>
+                <p>Guarda il catalogo, segnati il codice del pezzo che ti interessa e scrivilo nella chat durante
+                    la live: lo tiro fuori e te lo mostro in diretta.</p>
+            </article>
+            <article>
+                <h2>Spedizioni</h2>
+                <p>Sempre tracciate, 6€ in tutta Italia. Le singole partono in sleeve e toploader, i sigillati in
+                    scatola rigida. Sopra i 150€ la spedizione è offerta.</p>
+            </article>
+            <article>
+                <h2>Condizioni</h2>
+                <p>NM come nuova, EX segni minimi, GD carta giocata. Le gradate viaggiano nello slab originale. I
+                    sigillati non vengono mai aperti prima della spedizione.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="cont">
+            <p class="pie__nome" data-nome>Catalogo</p>
+            <a class="pie__firma" href="https://biolinkstudio.it/pages/tcg.html" target="_blank"
+                rel="noopener">Sito creato con <b>BioLink Studio</b></a>
+        </div>
+    </footer>
+
+    </div>
+
+    <!-- PANNELLO FILTRI -->
+    <div class="pannello" data-pannello hidden role="dialog" aria-modal="true" aria-label="Filtri">
+        <div class="pannello__velo" data-chiudi-pannello></div>
+        <div class="pannello__box">
+            <div class="pannello__capo">
+                <h2>Filtri</h2>
+                <button type="button" class="pannello__x" data-chiudi-pannello aria-label="Chiudi i filtri">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="m6 6 12 12M18 6 6 18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="pannello__corpo">
+                <div class="gruppo">
+                    <h3>Lingua</h3>
+                    <div class="chip-set" data-filtro="lingua">
+                        <button type="button" class="chip is-on" data-val="tutte" aria-pressed="true">Tutte</button>
+                        <button type="button" class="chip" data-val="IT" aria-pressed="false">Italiano</button>
+                        <button type="button" class="chip" data-val="EN" aria-pressed="false">Inglese</button>
+                    </div>
+                </div>
+
+                <div class="gruppo">
+                    <h3>Condizione</h3>
+                    <div class="chip-set" data-filtro="cond">
+                        <button type="button" class="chip is-on" data-val="tutte" aria-pressed="true">Tutte</button>
+                        <button type="button" class="chip" data-val="Sigillato"
+                            aria-pressed="false">Sigillato</button>
+                        <button type="button" class="chip" data-val="NM" aria-pressed="false">Near Mint</button>
+                        <button type="button" class="chip" data-val="EX" aria-pressed="false">Excellent</button>
+                        <button type="button" class="chip" data-val="PSA 9" aria-pressed="false">PSA 9</button>
+                    </div>
+                </div>
+
+                <div class="gruppo">
+                    <h3>Disponibilità</h3>
+                    <div class="chip-set" data-filtro="disp">
+                        <button type="button" class="chip is-on" data-val="tutti" aria-pressed="true">Tutti</button>
+                        <button type="button" class="chip" data-val="disponibili"
+                            aria-pressed="false">Disponibili</button>
+                        <button type="button" class="chip" data-val="terminati"
+                            aria-pressed="false">Terminati</button>
+                    </div>
+                </div>
+
+                <div class="gruppo">
+                    <h3>Ordina per</h3>
+                    <select data-ordine class="scelta" aria-label="Ordina i prodotti">
+                        <option value="evidenza">In evidenza</option>
+                        <option value="prezzo-asc">Prezzo crescente</option>
+                        <option value="prezzo-desc">Prezzo decrescente</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pannello__piede">
+                <button type="button" class="btn btn--soft" data-azzera>Azzera</button>
+                <button type="button" class="btn btn--forte" data-chiudi-pannello>Vedi i risultati</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETTAGLIO -->
+    <div class="modale" data-modale hidden role="dialog" aria-modal="true" aria-label="Dettaglio prodotto">
+        <div class="modale__velo" data-chiudi></div>
+        <div class="modale__box">
+            <button class="modale__x" data-chiudi type="button" aria-label="Chiudi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+            </button>
+            <div class="dett" data-modale-corpo></div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/negozio.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+https://biolinkstudio.com/* https://biolinkstudio.it/:splat 301!
+
+/template /pages/template.html 200
+/generator /pages/generator.html 200
+/contact /pages/contact.html 200
+/tcg /pages/tcg.html 200
+/demo /pages/demo.html 200
+/demo-admin /pages/demo-admin.html 200
+# Il pannello storico non serve piu': il prodotto non e' piu' in vendita e
+# tutti i cataloghi attivi stanno sulla piattaforma nuova. Chi arriva qui
+# da un segnalibro o da una vecchia email finisce direttamente dove il suo
+# account esiste davvero, invece di sentirsi dire che non ha nessun
+# catalogo collegato.
+/pannello https://app.biolinkstudio.it/login 301!
+/pannello.html https://app.biolinkstudio.it/login 301!
+/s/* /pages/negozio.html 200
+
+/templates.html /pages/template.html 301
+/privacy /pages/privacy.html 200
+/privacy.html /pages/privacy.html 301
